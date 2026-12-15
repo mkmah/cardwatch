@@ -28,7 +28,7 @@ security add-generic-password -U -s cardwatch-pdf-password -a hdfc  -w   # also 
 security add-generic-password -U -s cardwatch-discord-webhook -a discord -w
 ```
 
-**Connect Gmail.** Create a Google Cloud project, enable the Gmail API and create a **Desktop app** OAuth client. Publish the app with a home page and privacy policy, such as the pages in `site/`. Apps left in Testing mode lose their sign-in every 7 days. Then store the client and sign in:
+**Connect Gmail.** Create a Google Cloud project, enable the Gmail API and create a **Desktop app** OAuth client. Publish the app with a home page and privacy policy, such as the pages in `docs/`. Apps left in Testing mode lose their sign-in every 7 days. Then store the client and sign in:
 
 ```sh
 security add-generic-password -U -s cardwatch-google-client -a google -w "$(cat client_secret_*.json)"
