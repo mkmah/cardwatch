@@ -1,0 +1,35 @@
+[package]
+name = "cardwatch"
+version = "0.2.0"
+edition = "2024"
+description = "Unlock, parse, verify and track Indian credit card statements locally."
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
+base64 = "0.23.1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+clap = { version = "4", features = ["derive"] }
+mupdf = { version = "=0.8.0", default-features = false }
+regex = "1"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+rust-embed = { version = "8", features = ["mime-guess"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11.3"
+tokio = { version = "1", features = ["rt", "macros", "net", "time", "sync"] }
+toml = "1.2.3+spec-1.1.0"
+ureq = { version = "3", default-features = false, features = ["native-tls-no-default"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "s"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "macros"] }
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }

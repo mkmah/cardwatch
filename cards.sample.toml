@@ -1,0 +1,99 @@
+# Copy to cards.toml (gitignored) and fill in your own cards. The build embeds cards.toml,
+# or this file when cards.toml is missing. Unit tests always use this file.
+#
+# One entry per card. Statements map to cards by (bank, last4).
+# reward_unit: inr_cashback | points | neucoins
+# active: false for a closed card whose old statements are still kept.
+# former_last4s: numbers a reissued card had before; their statements map to this card.
+# point_value_paise: what one reward point or coin is worth, for the rewards view.
+# [card.fee]: the renewal fee in rupees before GST, the spend in one card year that waives it,
+#   and the start of any card year. Leave it out for a lifetime-free card.
+#
+# large_purchase: an alert of at least this many rupees is reported on Discord. Default 10000.
+large_purchase = 10000
+
+[[card]]
+id = "hdfc-aurora"
+bank = "hdfc"
+product = "HDFC Aurora"
+last4 = "1111"
+reward_unit = "points"
+point_value_paise = 40
+
+[card.fee]
+amount = 2000
+waived_at = 500000
+year_starts = "2026-04-15"
+
+[[card]]
+id = "hdfc-meadow"
+bank = "hdfc"
+product = "HDFC Meadow"
+last4 = "2222"
+reward_unit = "neucoins"
+point_value_paise = 75
+
+[card.fee]
+amount = 1200
+waived_at = 250000
+year_starts = "2026-08-10"
+
+[[card]]
+id = "hdfc-comet"
+bank = "hdfc"
+product = "HDFC Comet"
+# last4 unknown until the first statement arrives.
+reward_unit = "inr_cashback"
+
+[card.fee]
+amount = 750
+waived_at = 150000
+year_starts = "2026-03-01"
+
+[[card]]
+id = "icici-voyager-3333"
+bank = "icici"
+product = "ICICI Voyager"
+last4 = "3333"
+reward_unit = "points"
+point_value_paise = 30
+
+[[card]]
+id = "icici-voyager-4444"
+bank = "icici"
+product = "ICICI Voyager"
+last4 = "4444"
+reward_unit = "points"
+point_value_paise = 30
+
+[[card]]
+id = "axis-harbor"
+bank = "axis"
+product = "Axis Harbor"
+last4 = "5555"
+reward_unit = "inr_cashback"
+
+[card.fee]
+amount = 600
+waived_at = 320000
+year_starts = "2026-06-20"
+
+[[card]]
+id = "axis-summit"
+bank = "axis"
+product = "Axis Summit"
+# A closed card: its old statements stay, but it gets no reminders.
+last4 = "6666"
+reward_unit = "points"
+point_value_paise = 15
+active = false
+
+[[card]]
+id = "icici-pebble"
+bank = "icici"
+product = "ICICI Pebble"
+# A reissued card: statements under the old numbers map here too.
+last4 = "7777"
+former_last4s = ["7770", "7771"]
+reward_unit = "inr_cashback"
+active = false

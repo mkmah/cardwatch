@@ -1,0 +1,16 @@
+# Real statements and anything derived from them stay local.
+samples/
+*.pdf
+client_secret*.json
+.audit/
+/target/
+
+# Your own card list; cards.sample.toml is the committed template.
+cards.toml
+
+# Built from your own statements; stays local.
+tests/parity.rs
+tests/golden/
+
+.history/
+.DS_Store
